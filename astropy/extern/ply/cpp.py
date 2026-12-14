@@ -11,10 +11,6 @@ from __future__ import generators
 
 import sys
 
-# Some Python 3 compatibility shims
-STRING_TYPES = str
-xrange = range
-
 # -----------------------------------------------------------------------------
 # Default preprocessor lexer definitions.   These tokens are enough to get
 # a basic preprocessor working.   Other modules may import these if they want
@@ -278,7 +274,7 @@ class Preprocessor(object):
     def group_lines(self,input):
         lex = self.lexer.clone()
         lines = [x.rstrip() for x in input.splitlines()]
-        for i in xrange(len(lines)):
+        for i in range(len(lines)):
             j = i+1
             while lines[i].endswith('\\') and (j < len(lines)):
                 lines[i] = lines[i][:-1]+lines[j]
@@ -795,7 +791,7 @@ class Preprocessor(object):
     # ----------------------------------------------------------------------
 
     def define(self,tokens):
-        if isinstance(tokens,STRING_TYPES):
+        if isinstance(tokens,str):
             tokens = self.tokenize(tokens)
 
         linetok = tokens
