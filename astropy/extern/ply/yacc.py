@@ -90,10 +90,7 @@ yaccdevel   = False            # Set to True if developing yacc.  This turns off
 resultlimit = 40               # Size limit of results when running in debug mode.
 
 # String type-checking compatibility
-if sys.version_info[0] < 3:
-    string_types = basestring
-else:
-    string_types = str
+string_types = str
 
 MAXINT = sys.maxsize
 
